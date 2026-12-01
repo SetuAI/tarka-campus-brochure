@@ -60,12 +60,10 @@ h2{font-size:20pt;color:var(--navy);margin-bottom:2mm}
 @media screen{
   body{background:#d9dce3;padding:24px 0 80px}
   .page{margin:0 auto 24px;box-shadow:0 6px 24px rgba(15,27,61,.18)}
+  .page.inner{background:#fff}
   .dl{position:fixed;right:20px;bottom:20px;background:#e8a33d;color:#0f1b3d;font-weight:800;padding:12px 18px;border-radius:30px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:14px;z-index:10}
 }
-@media screen and (max-width:820px){
-  .page{zoom:calc(100vw / 220mm)}
-}
-@media print{.dl{display:none}}
+@media print{.dl{display:none}.page{zoom:1!important}}
 </style></head><body>
 <a class="dl" href="/Tarka_Upskilling_Brochure.pdf" download>Download PDF</a>
 
@@ -213,6 +211,11 @@ h2{font-size:20pt;color:var(--navy);margin-bottom:2mm}
     <div><h3>Bring Tarka to your campus</h3><p>Custom programmes for placement cells, departments and student clubs.<br><i>Empowering Teams. Enabling Futures.</i></p></div>
     <div class="c"><b>Chirantan Lonkar</b>, Founder<br>chirantan@tarkaupskilling.com<br>tarkaupskilling.com · Goregaon East, Mumbai</div>
   </div>
-  
+
 </section>
+<script>
+/* Scale A4 pages (220mm incl. margin ≈ 832px) down to fit narrow screens */
+function fitPages(){var z=Math.min(1,document.documentElement.clientWidth/832);document.querySelectorAll('.page').forEach(function(p){p.style.zoom=z<1?z:''})}
+fitPages();addEventListener('resize',fitPages);
+</script>
 </body></html>
